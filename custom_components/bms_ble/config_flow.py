@@ -250,14 +250,15 @@ class OptionsFlowHandler(OptionsFlowWithReload):
                                 read_only=not bms_class.accept_secret,
                             )
                         ),
+                        # homelab fork: opt-in parameter writing
+                        vol.Optional(
+                            CONF_ALLOW_WRITE, default=False
+                        ): BooleanSelector(),
                         vol.Optional(CONF_ADVANCED_OPTIONS): section(
                             vol.Schema(
                                 {
                                     vol.Optional(
                                         CONF_KEEP_ALIVE, default=True
-                                    ): BooleanSelector(),
-                                    vol.Optional(
-                                        CONF_ALLOW_WRITE, default=False
                                     ): BooleanSelector(),
                                 }
                             ),

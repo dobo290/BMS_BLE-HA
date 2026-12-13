@@ -28,7 +28,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import BTBmsConfigEntry
-from .const import CONF_ALLOW_WRITE, DOMAIN, LOGGER
+from .const import CONF_ADVANCED_OPTIONS, CONF_ALLOW_WRITE, DOMAIN, LOGGER
 from .coordinator import BTBmsCoordinator
 from .daly_ext import DalyExtBMS
 from .daly_protocol import DalySetting
@@ -51,7 +51,11 @@ def is_homelab_daly(entry: BTBmsConfigEntry) -> bool:
 
 def write_allowed(entry: BTBmsConfigEntry) -> bool:
     """Return True if the user enabled parameter writing for this entry."""
-    return bool(entry.options.get(CONF_ALLOW_WRITE, False))
+    options = entry.options
+    if CONF_ALLOW_WRITE in options:
+        return bool(options[CONF_ALLOW_WRITE])
+    # earlier builds stored the flag inside the advanced options section
+    return bool(options.get(CONF_ADVANCED_OPTIONS, {}).get(CONF_ALLOW_WRITE, False))
 
 
 def language_of(hass_language: str) -> str:
