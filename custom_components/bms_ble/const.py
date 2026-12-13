@@ -9,6 +9,7 @@ LOW_RSSI: Final[int] = -75  # dBm considered low signal strength
 UPDATE_INTERVAL: Final[int] = 30  # [s]
 CONF_KEEP_ALIVE: Final[str] = "keep_alive"
 CONF_ADVANCED_OPTIONS: Final[str] = "advanced_options"
+CONF_ALLOW_WRITE: Final[str] = "allow_write"  # homelab fork: parameter writing
 
 # attributes (do not change)
 ATTR_BALANCER: Final = "balancer"  # [bool]
@@ -34,6 +35,10 @@ ATTR_MIN_VOLTAGE: Final = "min_cell_voltage"  # [V]
 ATTR_POWER: Final = "power"  # [W]
 ATTR_PROBLEM: Final = "problem"  # [bool]
 ATTR_PROBLEM_CODE: Final = "problem_code"  # [str]
+# homelab fork: extra keys injected into the coordinator data by daly_ext.py
+ATTR_HOMELAB_FAULTS: Final = "homelab_faults"  # [list[dict]]
+ATTR_HOMELAB_SETTINGS: Final = "homelab_settings"  # [dict]
+ATTR_HOMELAB_WRITE: Final = "homelab_write_result"  # [dict]
 ATTR_RSSI: Final = "rssi"  # [dBm]
 ATTR_RUNTIME: Final = "runtime"  # [s]
 ATTR_TEMP_SENSORS: Final = "temperature_sensors"  # [°C]

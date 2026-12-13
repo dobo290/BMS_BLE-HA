@@ -68,6 +68,11 @@ class BTBmsCoordinator(DataUpdateCoordinator[BMSSample]):
         )
 
     @property
+    def bms(self) -> BaseBMS:
+        """Return the BMS driver instance (homelab fork)."""
+        return self._device
+
+    @property
     def rssi(self) -> int | None:
         """Return RSSI value for target BMS."""
 

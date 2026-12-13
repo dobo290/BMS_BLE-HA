@@ -57,6 +57,129 @@
       },
       "runtime": {
         "name": "Runtime"
+      },
+      "daly_faults": {
+        "name": "Fault details"
+      }
+    },
+    "number": {
+      "daly_rated_capacity": {
+        "name": "Rated capacity"
+      },
+      "daly_sleep_wait": {
+        "name": "Sleep wait time"
+      },
+      "daly_cell_overvoltage_l1": {
+        "name": "Cell overvoltage L1"
+      },
+      "daly_cell_overvoltage_l2": {
+        "name": "Cell overvoltage L2"
+      },
+      "daly_cell_undervoltage_l1": {
+        "name": "Cell undervoltage L1"
+      },
+      "daly_cell_undervoltage_l2": {
+        "name": "Cell undervoltage L2"
+      },
+      "daly_pack_overvoltage_l1": {
+        "name": "Pack overvoltage L1"
+      },
+      "daly_pack_overvoltage_l2": {
+        "name": "Pack overvoltage L2"
+      },
+      "daly_pack_undervoltage_l1": {
+        "name": "Pack undervoltage L1"
+      },
+      "daly_pack_undervoltage_l2": {
+        "name": "Pack undervoltage L2"
+      },
+      "daly_charge_over_current_l1": {
+        "name": "Charge over-current L1"
+      },
+      "daly_charge_over_current_l2": {
+        "name": "Charge over-current L2"
+      },
+      "daly_discharge_over_current_l1": {
+        "name": "Discharge over-current L1"
+      },
+      "daly_discharge_over_current_l2": {
+        "name": "Discharge over-current L2"
+      },
+      "daly_charge_over_temperature_l1": {
+        "name": "Charge over-temperature L1"
+      },
+      "daly_charge_over_temperature_l2": {
+        "name": "Charge over-temperature L2"
+      },
+      "daly_charge_under_temperature_l1": {
+        "name": "Charge under-temperature L1"
+      },
+      "daly_charge_under_temperature_l2": {
+        "name": "Charge under-temperature L2"
+      },
+      "daly_discharge_over_temperature_l1": {
+        "name": "Discharge over-temperature L1"
+      },
+      "daly_discharge_over_temperature_l2": {
+        "name": "Discharge over-temperature L2"
+      },
+      "daly_discharge_under_temperature_l1": {
+        "name": "Discharge under-temperature L1"
+      },
+      "daly_discharge_under_temperature_l2": {
+        "name": "Discharge under-temperature L2"
+      },
+      "daly_cell_difference_l1": {
+        "name": "Cell difference L1"
+      },
+      "daly_cell_difference_l2": {
+        "name": "Cell difference L2"
+      },
+      "daly_temperature_difference_l1": {
+        "name": "Temperature difference L1"
+      },
+      "daly_temperature_difference_l2": {
+        "name": "Temperature difference L2"
+      },
+      "daly_balance_start_voltage": {
+        "name": "Balance start voltage"
+      },
+      "daly_balance_start_difference": {
+        "name": "Balance start difference"
+      },
+      "daly_soc": {
+        "name": "Set SOC"
+      },
+      "daly_mos_over_temperature": {
+        "name": "MOS over-temperature (fan)"
+      },
+      "daly_balance_current": {
+        "name": "Balance current"
+      },
+      "daly_heating_on_temperature": {
+        "name": "Heating on temperature"
+      },
+      "daly_heating_off_temperature": {
+        "name": "Heating off temperature"
+      }
+    },
+    "switch": {
+      "daly_charge_mos": {
+        "name": "Charge MOSFET enabled"
+      },
+      "daly_discharge_mos": {
+        "name": "Discharge MOSFET enabled"
+      },
+      "daly_active_balancer": {
+        "name": "Active balancer"
+      },
+      "daly_heating_switch": {
+        "name": "Heating"
+      }
+    },
+    "select": {
+      "daly_cell_type": {
+        "name": "Cell chemistry"
       }
     }
   },
@@ -78,6 +201,15 @@
     },
     "missing_unique_id": {
       "message": "Missing unique ID for device."
+    },
+    "write_disabled": {
+      "message": "Parameter writing is disabled. Enable 'allow_write' in the integration options first."
+    },
+    "write_failed": {
+      "message": "Could not write {entity}: {reason}"
+    },
+    "write_range": {
+      "message": "Value rejected for {entity}: {reason}"
     }
   },
   "options": {
@@ -88,10 +220,12 @@
     "step": {
       "init": {
         "data": {
-          "password": "Device password"
+          "password": "Device password",
+          "allow_write": "Allow writing BMS parameters"
         },
         "data_description": {
-          "password": "Optional password to unlock device."
+          "password": "Optional password to unlock device.",
+          "allow_write": "Enables the number/switch/select entities of the Daly parameters (cell and pack voltage limits, current/temperature protections, balancing, MOS switches). Leave this off to keep the integration read-only."
         },
         "sections": {
           "advanced_options": {

@@ -38,7 +38,13 @@ from homeassistant.helpers.selector import (
     TextSelectorType,
 )
 
-from .const import CONF_ADVANCED_OPTIONS, CONF_KEEP_ALIVE, DOMAIN, LOGGER
+from .const import (
+    CONF_ADVANCED_OPTIONS,
+    CONF_ALLOW_WRITE,
+    CONF_KEEP_ALIVE,
+    DOMAIN,
+    LOGGER,
+)
 
 
 @dataclass
@@ -75,6 +81,17 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 discovery_info.advertisement, discovery_info.address
             )
         ):
+            # --- homelab fork: Daly modules ("DL-...", "JHB-...") have no
+            # matcher in aiobmsble, they are recognised by the manufacturer
+            # IDs of their BLE modules (0x0001 / 0x0107).
+            mfg = getattr(discovery_info.advertisement, "manufacturer_data", {}) or {}
+            if any(mid in mfg for mid in (1, 263)):
+                LOGGER.info(
+                    "Daly BMS recognised by manufacturer ID: %s (%s)",
+                    discovery_info.name,
+                    discovery_info.address,
+                )
+                return "aiobmsble.bms.daly_bms"
             return None
         LOGGER.debug(
             "Device %s (%s) detected as '%s'",
@@ -238,7 +255,10 @@ class OptionsFlowHandler(OptionsFlowWithReload):
                                 {
                                     vol.Optional(
                                         CONF_KEEP_ALIVE, default=True
-                                    ): BooleanSelector()
+                                    ): BooleanSelector(),
+                                    vol.Optional(
+                                        CONF_ALLOW_WRITE, default=False
+                                    ): BooleanSelector(),
                                 }
                             ),
                             {"collapsed": True},

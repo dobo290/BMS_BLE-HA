@@ -45,7 +45,7 @@
       },
       "design_capacity": {
         "name": "Nominale Kapazität"
-      },      
+      },
       "link_quality": {
         "name": "Verbindungsqualität"
       },
@@ -57,6 +57,129 @@
       },
       "runtime": {
         "name": "Laufzeit"
+      },
+      "daly_faults": {
+        "name": "Fehlerdetails"
+      }
+    },
+    "number": {
+      "daly_rated_capacity": {
+        "name": "Nennkapazität"
+      },
+      "daly_sleep_wait": {
+        "name": "Wartezeit bis Schlafmodus"
+      },
+      "daly_cell_overvoltage_l1": {
+        "name": "Zell-Überspannung Stufe 1"
+      },
+      "daly_cell_overvoltage_l2": {
+        "name": "Zell-Überspannung Stufe 2"
+      },
+      "daly_cell_undervoltage_l1": {
+        "name": "Zell-Unterspannung Stufe 1"
+      },
+      "daly_cell_undervoltage_l2": {
+        "name": "Zell-Unterspannung Stufe 2"
+      },
+      "daly_pack_overvoltage_l1": {
+        "name": "Pack-Überspannung Stufe 1"
+      },
+      "daly_pack_overvoltage_l2": {
+        "name": "Pack-Überspannung Stufe 2"
+      },
+      "daly_pack_undervoltage_l1": {
+        "name": "Pack-Unterspannung Stufe 1"
+      },
+      "daly_pack_undervoltage_l2": {
+        "name": "Pack-Unterspannung Stufe 2"
+      },
+      "daly_charge_over_current_l1": {
+        "name": "Ladestrom zu hoch Stufe 1"
+      },
+      "daly_charge_over_current_l2": {
+        "name": "Ladestrom zu hoch Stufe 2"
+      },
+      "daly_discharge_over_current_l1": {
+        "name": "Entladestrom zu hoch Stufe 1"
+      },
+      "daly_discharge_over_current_l2": {
+        "name": "Entladestrom zu hoch Stufe 2"
+      },
+      "daly_charge_over_temperature_l1": {
+        "name": "Laden Übertemperatur Stufe 1"
+      },
+      "daly_charge_over_temperature_l2": {
+        "name": "Laden Übertemperatur Stufe 2"
+      },
+      "daly_charge_under_temperature_l1": {
+        "name": "Laden Untertemperatur Stufe 1"
+      },
+      "daly_charge_under_temperature_l2": {
+        "name": "Laden Untertemperatur Stufe 2"
+      },
+      "daly_discharge_over_temperature_l1": {
+        "name": "Entladen Übertemperatur Stufe 1"
+      },
+      "daly_discharge_over_temperature_l2": {
+        "name": "Entladen Übertemperatur Stufe 2"
+      },
+      "daly_discharge_under_temperature_l1": {
+        "name": "Entladen Untertemperatur Stufe 1"
+      },
+      "daly_discharge_under_temperature_l2": {
+        "name": "Entladen Untertemperatur Stufe 2"
+      },
+      "daly_cell_difference_l1": {
+        "name": "Zelldifferenz Stufe 1"
+      },
+      "daly_cell_difference_l2": {
+        "name": "Zelldifferenz Stufe 2"
+      },
+      "daly_temperature_difference_l1": {
+        "name": "Temperaturdifferenz Stufe 1"
+      },
+      "daly_temperature_difference_l2": {
+        "name": "Temperaturdifferenz Stufe 2"
+      },
+      "daly_balance_start_voltage": {
+        "name": "Balancing Startspannung"
+      },
+      "daly_balance_start_difference": {
+        "name": "Balancing Startdifferenz"
+      },
+      "daly_soc": {
+        "name": "Ladestand setzen"
+      },
+      "daly_mos_over_temperature": {
+        "name": "MOS-Übertemperatur (Lüfter)"
+      },
+      "daly_balance_current": {
+        "name": "Balancing-Strom"
+      },
+      "daly_heating_on_temperature": {
+        "name": "Heizung Einschalttemperatur"
+      },
+      "daly_heating_off_temperature": {
+        "name": "Heizung Ausschalttemperatur"
+      }
+    },
+    "switch": {
+      "daly_charge_mos": {
+        "name": "Laden über MOS freigeben"
+      },
+      "daly_discharge_mos": {
+        "name": "Entladen über MOS freigeben"
+      },
+      "daly_active_balancer": {
+        "name": "Aktiver Balancer"
+      },
+      "daly_heating_switch": {
+        "name": "Heizung"
+      }
+    },
+    "select": {
+      "daly_cell_type": {
+        "name": "Zellchemie"
       }
     }
   },
@@ -78,6 +201,15 @@
     },
     "missing_unique_id": {
       "message": "Eindeutige ID für Gerät fehlt."
+    },
+    "write_disabled": {
+      "message": "Parametrisieren ist ausgeschaltet. Zuerst in den Integrationsoptionen „allow_write“ aktivieren."
+    },
+    "write_failed": {
+      "message": "{entity} konnte nicht geschrieben werden: {reason}"
+    },
+    "write_range": {
+      "message": "Wert für {entity} abgelehnt: {reason}"
     }
   },
   "options": {
@@ -88,10 +220,12 @@
     "step": {
       "init": {
         "data": {
-          "password": "Gerätepasswort"
+          "password": "Gerätepasswort",
+          "allow_write": "Schreiben von BMS-Parametern erlauben"
         },
         "data_description": {
-          "password": "Optionales Passwort zum Entsperren des Geräts."
+          "password": "Optionales Passwort zum Entsperren des Geräts.",
+          "allow_write": "Schaltet die Number-/Switch-/Select-Entitäten der Daly-Parameter frei (Zell- und Packspannungsgrenzen, Strom- und Temperaturschutz, Balancing, MOS-Schalter). Aus lassen = Integration bleibt rein lesend."
         },
         "sections": {
           "advanced_options": {
@@ -99,7 +233,7 @@
               "keep_alive": "Verbindung zwischen Updates aufrechterhalten"
             },
             "data_description": {
-               "keep_alive": "Hält die Bluetooth-Verbindung zwischen den Update-Zyklen. Das Deaktivieren verschlechtert die Verbindungszuverlässigkeit des BMS und wird nur als letztes Mittel empfohlen, wenn ein Bluetooth-Adapter mit nur einer Verbindung (z. B. Realtek RTL8761B) mit anderen Integrationen geteilt wird. Verwende nach Möglichkeit einen dedizierten Bluetooth-Adapter."
+              "keep_alive": "Hält die Bluetooth-Verbindung zwischen den Update-Zyklen. Das Deaktivieren verschlechtert die Verbindungszuverlässigkeit des BMS und wird nur als letztes Mittel empfohlen, wenn ein Bluetooth-Adapter mit nur einer Verbindung (z. B. Realtek RTL8761B) mit anderen Integrationen geteilt wird. Verwende nach Möglichkeit einen dedizierten Bluetooth-Adapter."
             },
             "name": "Erweiterte Optionen"
           }

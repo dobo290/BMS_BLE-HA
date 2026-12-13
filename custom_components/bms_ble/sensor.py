@@ -53,6 +53,7 @@ from .const import (
     LOGGER,
 )
 from .coordinator import BTBmsCoordinator
+from .homelab import HomelabFaultSensor, is_homelab_daly
 
 PARALLEL_UPDATES = 0
 
@@ -263,7 +264,7 @@ SENSOR_TYPES: Final[list[BmsEntityDescription]] = [
 
 
 async def async_setup_entry(
-    _hass: HomeAssistant,
+    hass: HomeAssistant,
     config_entry: BTBmsConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
@@ -282,6 +283,9 @@ async def async_setup_entry(
         if descr.optional and descr.key not in bms.data:
             continue
         entities.append(BMSSensor(bms, descr, mac))
+
+    if is_homelab_daly(config_entry):
+        entities.append(HomelabFaultSensor(bms, mac, hass.config.language))
 
     async_add_entities(entities)
 

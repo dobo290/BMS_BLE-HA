@@ -19,7 +19,14 @@ from homeassistant.helpers.importlib import async_import_module
 from .const import CONF_ADVANCED_OPTIONS, CONF_KEEP_ALIVE, DOMAIN, LOGGER
 from .coordinator import BTBmsCoordinator
 
-PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.SENSOR]
+PLATFORMS: list[Platform] = [
+    Platform.BINARY_SENSOR,
+    Platform.SENSOR,
+    # homelab fork: Daly parameter registers
+    Platform.NUMBER,
+    Platform.SELECT,
+    Platform.SWITCH,
+]
 
 type BTBmsConfigEntry = ConfigEntry[BTBmsCoordinator]
 
@@ -51,7 +58,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: BTBmsConfigEntry) -> boo
             },
         )
 
-    plugin: ModuleType = await async_import_module(hass, entry.data["type"])
+    # homelab fork: use the extended Daly driver (fault decoding + settings)
+    # for Daly entries, without touching the stored entry data.
+    plugin_path: str = entry.data["type"]
+    if plugin_path.endswith("daly_bms"):
+        plugin_path = f"{__package__}.daly_ext"
+    plugin: ModuleType = await async_import_module(hass, plugin_path)
     advanced_options: dict[str, Any] = entry.options.get(CONF_ADVANCED_OPTIONS, {})
     coordinator = BTBmsCoordinator(
         hass,
