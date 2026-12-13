@@ -1,3 +1,9 @@
+> [!NOTE]
+> **Homelab fork.** This fork adds *decoded Daly fault codes* and *DALY app
+> parameter entities* (writing opt-in). See [HOMELAB.md](HOMELAB.md) for what is
+> added, what is deliberately missing and how updates work. Upstream project:
+> [patman15/BMS_BLE-HA](https://github.com/patman15/BMS_BLE-HA).
+
 # <img src="https://github.com/patman15/BMS_BLE-HA/assets/14628713/0ee84af9-300a-4a26-a098-26954a46ec36" width="32" height="32"> BLE Battery Management Systems for Home Assistant
 
 [![GitHub Release][releases-shield]][releases]
