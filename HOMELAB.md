@@ -107,10 +107,21 @@ only offers pre-releases with "show beta" enabled.
 
 1. Marketplace → repositories → add custom repository
    `dobo290/BMS_BLE-HA`, category `integration`.
-2. Remove the official `patman15/BMS_BLE-HA` repository first, otherwise its
-   update overwrites the fork files. Config entries, entities and history are
-   kept (same domain `bms_ble`, same `unique_id`s).
+2. The official `patman15/BMS_BLE-HA` repository must not stay *installed*:
+   both provide the domain `bms_ble`, and the marketplace refuses a second
+   repository for the same domain (`integration_owned`). A normal *uninstall*
+   is refused as well (`repository_in_use`) as long as config entries for
+   `bms_ble` exist – and deleting those would drop the entity history.
+   For the switch, clear the `installed` flag of the upstream repository in
+   `.storage/marketplace.repositories` (id `766648885`) with Home Assistant
+   **stopped**, add `patman15/BMS_BLE-HA` to `ignored_repositories` in
+   `.storage/marketplace.common`, start HA and install the fork. Config
+   entries, entities and history stay untouched (same domain, same
+   `unique_id`s).
 3. Reload the integration or restart Home Assistant.
+
+The fork is the only installed owner of `bms_ble` afterwards, so marketplace
+updates and update notifications come from this repository.
 
 ## Layout of the homelab changes
 
