@@ -45,6 +45,7 @@ class DalyExtBMS(DalyBMS):
         super().__init__(*args, **kwargs)
         self._pending: list[tuple[DalySetting, int]] = []
         self._settings: dict[str, float | int | str] | None = None
+        self._raw_settings: dict[int, int] = {}
         self._write_result: dict[str, Any] | None = None
         self._poll: int = 0
         self._settings_refresh: bool = False
@@ -84,6 +85,7 @@ class DalyExtBMS(DalyBMS):
                 registers[start + index] = int.from_bytes(
                     payload[index * 2 : index * 2 + 2], "big"
                 )
+        self._raw_settings = registers
         return decode_settings(registers)
 
     async def _write_registers(self, setting: DalySetting, raw: int) -> None:
@@ -217,6 +219,12 @@ class DalyExtBMS(DalyBMS):
 
         if self._settings is not None:
             data["homelab_settings"] = dict(self._settings)
+        if self._raw_settings:
+            # undocumented registers (e.g. the SOC protection thresholds) are
+            # exposed raw, see HOMELAB.md
+            data["homelab_settings_raw"] = {
+                f"0x{reg:02X}": raw for reg, raw in sorted(self._raw_settings.items())
+            }
         if self._write_result is not None:
             data["homelab_write_result"] = self._write_result
 

@@ -245,7 +245,13 @@ class HomelabFaultSensor(CoordinatorEntity[BTBmsCoordinator], SensorEntity):
     _attr_translation_key = "daly_faults"
     _attr_icon = "mdi:alert-circle-outline"
     _unrecorded_attributes = frozenset(
-        {"fault_texts", "fault_keys", "fault_severities", "last_write"}
+        {
+            "fault_texts",
+            "fault_keys",
+            "fault_severities",
+            "last_write",
+            "raw_settings",
+        }
     )
 
     def __init__(
@@ -302,6 +308,7 @@ class HomelabFaultSensor(CoordinatorEntity[BTBmsCoordinator], SensorEntity):
             "fault_severities": [fault["severity"] for fault in faults],
             "registers": "0x3A-0x3D (D2 alarm words)",
             "last_write": (self.coordinator.data or {}).get("homelab_write_result"),
+            "raw_settings": (self.coordinator.data or {}).get("homelab_settings_raw"),
         }
 
 

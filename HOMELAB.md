@@ -40,7 +40,10 @@ not decoded (log message only, the code stays a number).
   `Ladestand zu niedrig Stufe 2 [protect]`.
 * Attributes: `problem_code` (raw value as hex), `fault_count`, `fault_keys`,
   `fault_texts`, `fault_severities`, `registers` (origin of the bits: D2
-  `0x3A`–`0x3D`) and `last_write` (result of the last parameter write).
+  `0x3A`–`0x3D`), `last_write` (result of the last parameter write) and
+  `raw_settings` (the complete raw parameter block `0x80`–`0xEF`, for registers
+  the DALY app uses but the decompiled table does not name, e.g. the SOC
+  protection thresholds).
 * The existing `problem` binary sensor is unchanged, so existing automations
   keep working.
 
